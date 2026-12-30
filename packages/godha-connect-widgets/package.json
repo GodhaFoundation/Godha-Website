@@ -1,0 +1,23 @@
+{
+  "name": "@godha/connect-widgets",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "description": "Zero-dependency framework-agnostic Shadow DOM Web Components and @godha/connect-sdk client for Godha Connect v1 external dojo, training centre, and federation websites.",
+  "main": "./src/index.mjs",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.mjs"
+    },
+    "./sdk": {
+      "types": "./src/index.d.ts",
+      "import": "./src/sdk.mjs"
+    }
+  },
+  "scripts": {
+    "test": "node --test tests/connect-widgets.test.mjs"
+  },
+  "license": "MIT"
+}
