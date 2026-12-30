@@ -4,7 +4,7 @@ Official brand and architecture showcase website for **Godha** (*ഗോദ* — 
 
 ## Showcase Scope
 
-- Strictly **brand and architecture showcase only** — never embeds the desktop/mobile application runtime, private `InnvtFoundation/Godha-Server` backend code, or synthetic binary download links.
+- Strictly **brand and architecture showcase only** — never embeds the desktop/mobile application runtime, strictly-private `GodhaFoundation/Godha-Server` backend code, or synthetic binary download links.
 - Implements the WCAG AA/AAA **Kinetic Championship Volt & Stadium Carbon Glassmorphism** design system (Dark `#0B0E11` / `#C4F135` AAA & Light `#F7F9FA` / `#4A6B00` AA+) with accessible Dark/Light theme toggle and `prefers-reduced-motion` / `prefers-reduced-transparency` compliance.
 - Highlights Godha's four ecosystem pillars: **Sports Training Centres & Academy OS**, **Athlete Development & Local AI Lab**, **Escores ISSF 10.9 Precision Championship Engine**, and **Godha Connect** multi-tenant partner platform (anchored by dual-key Ed25519 `eddsa-jcs-2022` Folium W3C VC 2.0 credentials).
 - Exposes `GET /api/health` (`HTTP 200`, `Cache-Control: no-store`) for container liveness/readiness probes.
