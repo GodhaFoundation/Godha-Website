@@ -4,7 +4,7 @@
 import type { Metadata, Viewport } from 'next';
 import './globals.css';
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://dev.godha.in';
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://dev.godha.innvt.in';
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

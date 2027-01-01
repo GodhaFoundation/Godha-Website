@@ -14,6 +14,7 @@ const pkg = JSON.parse(fs.readFileSync(path.join(rootDir, 'package.json'), 'utf8
 const nextConfig = fs.readFileSync(path.join(rootDir, 'next.config.ts'), 'utf8');
 const dockerfile = fs.readFileSync(path.join(rootDir, 'Dockerfile'), 'utf8');
 const dockerignore = fs.readFileSync(path.join(rootDir, '.dockerignore'), 'utf8');
+const envExample = fs.readFileSync(path.join(rootDir, '.env.production.example'), 'utf8');
 const healthRoute = fs.readFileSync(path.join(rootDir, 'app', 'api', 'health', 'route.ts'), 'utf8');
 const layoutTsx = fs.readFileSync(path.join(rootDir, 'app', 'layout.tsx'), 'utf8');
 const pageTsx = fs.readFileSync(path.join(rootDir, 'app', 'page.tsx'), 'utf8');
@@ -47,12 +48,29 @@ test('Next.js 16.5.3 standalone, React 19.2.4, Tailwind v4, OWASP headers & non-
   assert.match(healthRoute, /Cache-Control['"]?:\s*['"]no-store['"]/);
 
   assert.match(dockerfile, /FROM node:22-alpine/);
+  assert.match(dockerfile, /RUN npm ci\b/);
+  assert.match(dockerfile, /ENV PORT=3000/);
+  assert.match(dockerfile, /EXPOSE 3000/);
   assert.match(dockerfile, /--gid 1001/);
   assert.match(dockerfile, /--uid 1001/);
   assert.match(dockerfile, /USER nextjs/);
   assert.match(dockerfile, /HEALTHCHECK[\s\S]*\/api\/health/);
   assert.match(dockerignore, /node_modules/);
   assert.match(dockerignore, /\.next/);
+
+  // Canonical Innvt subdomain policy: dev.godha.innvt.in (dev) -> godha.innvt.in (prod), configurable via NEXT_PUBLIC_SITE_URL
+  assert.equal(pkg.homepage, 'https://godha.innvt.in');
+  assert.match(layoutTsx, /process\.env\.NEXT_PUBLIC_SITE_URL\s*\|\|\s*['"]https:\/\/dev\.godha\.innvt\.in['"]/);
+  assert.match(dockerfile, /ARG NEXT_PUBLIC_SITE_URL=https:\/\/dev\.godha\.innvt\.in/);
+  assert.match(envExample, /NEXT_PUBLIC_SITE_URL=https:\/\/dev\.godha\.innvt\.in/);
+  for (const [name, content] of [
+    ['package.json', JSON.stringify(pkg)],
+    ['app/layout.tsx', layoutTsx],
+    ['Dockerfile', dockerfile],
+    ['.env.production.example', envExample],
+  ]) {
+    assert.doesNotMatch(content, /https?:\/\/(dev\.)?godha\.in\b/i, `${name} must use canonical *.innvt.in default URL`);
+  }
 });
 
 test('Kinetic Championship Volt & Stadium Carbon WCAG AA/AAA tokens and Spatial Glassmorphism v3 locked', () => {
